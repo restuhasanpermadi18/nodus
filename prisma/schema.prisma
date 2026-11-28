@@ -1,0 +1,81 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Creator {
+  id               String   @id @default(cuid())
+  email            String   @unique
+  username         String   @unique
+  fullName         String
+  tagline          String?
+  bio              String?
+  location         String?
+  niches           String[]
+  platforms        String[]
+  igHandle         String?
+  igFollowers      Int      @default(0)
+  tiktokHandle     String?
+  tiktokFollowers  Int      @default(0)
+  youtubeHandle    String?
+  youtubeSubs      Int      @default(0)
+  publicWhatsapp   String?
+  tier             String   @default("FREE") // FREE | PRO
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  deals            Deal[]
+  packages         Package[]
+  manualPortfolios ManualPortfolio[]
+}
+
+model Deal {
+  id             String   @id @default(cuid())
+  creatorId      String
+  creator        Creator  @relation(fields: [creatorId], references: [id], onDelete: Cascade)
+
+  brandName      String
+  sourceType     String   @default("AGENCY") // AGENCY | DIRECT
+  agencyName     String?
+  amount         Int
+  deadlineDate   String
+  paymentDueDate String?
+  status         String   @default("IN_PROGRESS") // PITCHING | IN_PROGRESS | WAITING_PAYMENT | COMPLETED
+  deliverables   String[]
+  picName        String?
+  picWhatsapp    String?
+  isPublicCv     Boolean  @default(false)
+
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model Package {
+  id           String   @id @default(cuid())
+  creatorId    String
+  creator      Creator  @relation(fields: [creatorId], references: [id], onDelete: Cascade)
+
+  title        String
+  platform     String
+  description  String?
+  price        Int
+  deliveryDays Int      @default(3)
+
+  createdAt    DateTime @default(now())
+}
+
+model ManualPortfolio {
+  id           String   @id @default(cuid())
+  creatorId    String
+  creator      Creator  @relation(fields: [creatorId], references: [id], onDelete: Cascade)
+
+  brandName    String
+  campaignDate String
+  deliverables String[]
+
+  createdAt    DateTime @default(now())
+}
