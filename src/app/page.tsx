@@ -843,10 +843,6 @@ export default function App() {
       <div className="pb-24 md:pb-16">
         {/* HERO SECTION */}
         <section className="pt-12 pb-16 sm:pt-20 sm:pb-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-50 border border-rose-100 text-rose-600 text-xs sm:text-sm font-semibold mb-6">
-            <Sparkles className="w-4 h-4" />
-            <span>Digunakan 1.200+ Kreator & Agency di Indonesia</span>
-          </div>
 
           <h1 className="font-display font-extrabold text-3xl sm:text-5xl lg:text-[56px] text-slate-900 tracking-tight leading-[1.12] mb-6">
             Kelola Deal Endorse Lebih Rapi.{' '}
